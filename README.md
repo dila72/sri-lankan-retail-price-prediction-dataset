@@ -6,8 +6,8 @@ LKR for a selected product.
 
 ## Dataset
 
-- **Normalized panel:** [View](https://github.com/dila72/sri-lankan-retail-price-prediction_new/blob/main/data/processed/retail_prices_panel.csv) · [Download CSV](https://raw.githubusercontent.com/dila72/sri-lankan-retail-price-prediction_new/main/data/processed/retail_prices_panel.csv)
-- **Preprocessed model features:** [View](https://github.com/dila72/sri-lankan-retail-price-prediction_new/blob/main/data/processed/retail_prices_features.csv) · [Download CSV](https://raw.githubusercontent.com/dila72/sri-lankan-retail-price-prediction_new/main/data/processed/retail_prices_features.csv)
+- **Normalized panel:** [View](https://github.com/dila72/sri-lankan-retail-price-prediction-dataset/blob/main/data/processed/retail_prices_panel.csv) · [Download CSV](https://raw.githubusercontent.com/dila72/sri-lankan-retail-price-prediction-dataset/main/data/processed/retail_prices_panel.csv)
+- **Preprocessed model features:** [View](https://github.com/dila72/sri-lankan-retail-price-prediction-dataset/blob/main/data/processed/retail_prices_features.csv) · [Download CSV](https://raw.githubusercontent.com/dila72/sri-lankan-retail-price-prediction-dataset/main/data/processed/retail_prices_features.csv)
 - **Data card:** [`data/DATA_CARD.md`](data/DATA_CARD.md)
 - **Source log:** [`sources.csv`](sources.csv)
 - **Official source:** [DCS Open Market Retail Prices Dashboard](https://www.statistics.gov.lk/DashBoard/Prices/)

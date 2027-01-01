@@ -6,7 +6,8 @@ LKR for a selected product.
 
 ## Dataset
 
-- **Published dataset:** [View on GitHub](https://github.com/dila72/sri-lankan-retail-price-prediction_new/blob/main/data/processed/retail_prices_panel.csv) · [Download CSV](https://raw.githubusercontent.com/dila72/sri-lankan-retail-price-prediction_new/main/data/processed/retail_prices_panel.csv)
+- **Normalized panel:** [View](https://github.com/dila72/sri-lankan-retail-price-prediction_new/blob/main/data/processed/retail_prices_panel.csv) · [Download CSV](https://raw.githubusercontent.com/dila72/sri-lankan-retail-price-prediction_new/main/data/processed/retail_prices_panel.csv)
+- **Preprocessed model features:** [View](https://github.com/dila72/sri-lankan-retail-price-prediction_new/blob/main/data/processed/retail_prices_features.csv) · [Download CSV](https://raw.githubusercontent.com/dila72/sri-lankan-retail-price-prediction_new/main/data/processed/retail_prices_features.csv)
 - **Data card:** [`data/DATA_CARD.md`](data/DATA_CARD.md)
 - **Source log:** [`sources.csv`](sources.csv)
 - **Official source:** [DCS Open Market Retail Prices Dashboard](https://www.statistics.gov.lk/DashBoard/Prices/)
@@ -27,6 +28,25 @@ python src/prepare_data.py
 
 The script downloads the latest DCS dashboard payload, records the source in
 `sources.csv`, and regenerates the raw and processed data files.
+
+## Build forecasting features
+
+Create grouped, past-only lag and rolling features for predicting the next
+observed weekly price:
+
+```powershell
+python -m pip install -r requirements.txt
+python src/preprocess.py
+```
+
+This writes `data/processed/retail_prices_features.csv`. `lag_1` is the current
+observed price used to forecast the next period; rolling features include that
+price and earlier observations only. Missing weeks remain missing for lag and
+rolling calculations. Calendar fields describe the target period, which is
+known from the DCS weekly sequence; holiday flags are omitted because DCS does
+not provide exact observation dates. This step learns no imputation, scaling,
+or encoding parameters; fit those transformations on training data only. The
+generated feature CSV is published alongside the normalized panel.
 
 ## Project status
 

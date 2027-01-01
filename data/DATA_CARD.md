@@ -8,6 +8,11 @@ in tidy (one product per period) form. The source dashboard currently exposes
 122 products across 476 weekly periods, from `W1.Jan.2017` through `W4.Nov.2026`
 (58,072 product-period rows).
 
+The derived `data/processed/retail_prices_features.csv` file also contains
+58,072 rows, with leakage-free lag, rolling, and target-period calendar
+features for the next-period prediction task. Both processed CSVs are published
+in the project repository.
+
 ## Source and coverage
 
 - DCS Open Market Retail Prices Dashboard:
@@ -43,6 +48,29 @@ that are actually present in the DCS source are retained as reported. The final
 period has no next-period target and is also `NaN`. For model training, rows
 without an observed target must be excluded, and all features must be computed
 using past observations only.
+
+## Derived feature file columns
+
+The feature CSV includes `item_id`, `category`, and `unit` for product
+identification, plus `week_index`, `target_week_index`, and `period` as row and
+time identifiers. Use `FEATURE_COLUMNS` in `src/preprocess.py` for the
+predictor-column list; identifiers and the target are not predictors.
+
+| Column(s) | Description |
+|---|---|
+| `target_year`, `target_month`, `target_week_of_month` | Calendar fields of the next source period, which is known from the DCS weekly sequence. |
+| `lag_1` | Current period's price, the latest observation available to predict the next period. |
+| `lag_2`, `lag_4`, `lag_8` | Price respectively 1, 3, and 7 source periods before the current period. |
+| `roll_mean_4`, `roll_std_4` | Mean and sample standard deviation over the current and previous 3 source periods. |
+| `roll_mean_12` | Mean over the current and previous 11 source periods. |
+| `target_next_price_lkr` | Supervised label; never include this column in model predictors. |
+
+Rolling means use available prices in their window and remain missing if no
+window observations exist. Standard deviation is missing unless at least two
+prices are available. Missing weeks are retained as missing values rather than
+compressed out. The final period has no next-period calendar fields or label.
+Holiday flags are not included because the source periods do not contain exact
+observation dates.
 
 ## Limitations
 

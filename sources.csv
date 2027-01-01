@@ -1,0 +1,3 @@
+﻿source_name,resource_url,accessed_at_utc,description,periods,products,coverage_start,coverage_end
+"Department of Census and Statistics (DCS), Sri Lanka",https://www.statistics.gov.lk/DashBoard/Prices/,2027-01-01T07:04:47+00:00,Open Market Retail Prices Dashboard; weekly prices and product/category controls.,476,122,W1.Jan.2017,W4.Nov.2026
+"Department of Census and Statistics (DCS), Sri Lanka",https://www.statistics.gov.lk/DashBoard/Prices/Prices_Data.php,2027-01-01T07:04:47+00:00,Raw JavaScript payload saved locally as data/raw/dcs_prices_data_2027-01-01.js; raw extracts are not published.,476,122,W1.Jan.2017,W4.Nov.2026
